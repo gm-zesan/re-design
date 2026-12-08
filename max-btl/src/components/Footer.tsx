@@ -62,14 +62,14 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-4 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <h2 className="font-mono text-[12px] uppercase tracking-[0.14em] text-mute">
               {t("Corporate Office", "কর্পোরেট অফিস")}
             </h2>
-            <p className="text-[15px] text-ink/90 leading-relaxed">
+            <p className="text-[14px] text-ink/90 leading-relaxed">
               {t(company.contact.officeAddress, company.contact.officeAddressBn)}
             </p>
-            <div className="pt-2 space-y-1.5 font-mono text-[14px] tabular-nums">
+            <div className="pt-1 space-y-1 font-mono text-[13px] tabular-nums">
               <p>
                 <span className="text-mute mr-2">{t("Mobile:", "মোবাইল:")}</span>
                 <a href={company.contact.phoneHref} className="hover:text-accent-ink transition-colors">
@@ -89,7 +89,7 @@ export default function Footer() {
                 </a>
               </p>
             </div>
-            <div className="pt-3 flex flex-wrap gap-4 font-mono text-[12px] uppercase tracking-[0.1em]">
+            <div className="pt-2 flex flex-wrap gap-3 font-mono text-[11px] uppercase tracking-[0.1em]">
               {company.socials.map((s) => (
                 <a
                   key={s.label}
@@ -99,10 +99,48 @@ export default function Footer() {
                   className="inline-flex items-center gap-1 text-mute hover:text-accent-ink transition-colors"
                 >
                   <span>{s.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                 </a>
               ))}
             </div>
+          </div>
+
+          <div className="lg:col-span-1" />
+        </div>
+
+        {/* Original 6-Image Footer Instagram Gallery */}
+        <div className="py-8 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-mute">
+              Instagram · @maxbtlbd
+            </p>
+            <a
+              href="https://www.instagram.com/maxbtlbd/"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-ink hover:text-accent-ink transition-colors"
+            >
+              <span>{t("Follow Architectural Updates", "ইনস্টাগ্রামে দেখুন")}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+          <div className="grid grid-cols-6 gap-2 max-w-md w-full">
+            {company.instagramGallery.map((img, i) => (
+              <a
+                key={img}
+                href="https://www.instagram.com/maxbtlbd/"
+                target="_blank"
+                rel="noreferrer"
+                className="aspect-square overflow-hidden border border-[var(--line)] bg-ground block group"
+              >
+                <img
+                  src={img}
+                  alt={`Max BTL Instagram ${i + 1}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </a>
+            ))}
           </div>
         </div>
 

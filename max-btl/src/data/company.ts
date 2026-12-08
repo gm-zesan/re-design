@@ -52,7 +52,17 @@ export const company = {
     },
     mapQueryUrl:
       "https://maps.google.com/?q=House+200+Road+08+New+DOHS+Mohakhali+Dhaka+1206",
+    mapEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d58419.57703114347!2d90.398879!3d23.775052!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c76bb0f90831%3A0x839845e93c44cdf3!2sMax%20Building%20Technologies%20Limited!5e0!3m2!1sen!2sus!4v1700363377597!5m2!1sen!2sus",
   },
+  instagramGallery: [
+    "https://maxbtl.com/assets/images/footer/v1_foot_gall01.jpg",
+    "https://maxbtl.com/assets/images/footer/v1_foot_gall02.jpg",
+    "https://maxbtl.com/assets/images/footer/v1_foot_gall03.jpg",
+    "https://maxbtl.com/assets/images/footer/v1_foot_gall04.jpg",
+    "https://maxbtl.com/assets/images/footer/v1_foot_gall05.jpg",
+    "https://maxbtl.com/assets/images/footer/v1_foot_gall06.jpg",
+  ],
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/maxbtlbd" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/maxbtlbd/" },

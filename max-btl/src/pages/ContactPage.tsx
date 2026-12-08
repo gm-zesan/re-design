@@ -172,6 +172,18 @@ export default function ContactPage() {
             )}
           </div>
         </div>
+        <div className="mt-16 w-full h-[400px] border border-[var(--line)] bg-surface overflow-hidden">
+          <iframe
+            src={company.contact.mapEmbedUrl}
+            title="Max Building Technologies Limited Google Map"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </section>
     </main>
   );
