@@ -1,0 +1,44 @@
+:root {
+  /* Logo-derived palette: Jet Charcoal (#111111) on Crisp White (#FFFFFF / #F5F6F8) + Logo Crimson (#C81E1E) */
+  --ink: #111111;
+  --ground: #F5F6F8;
+  --surface: #FFFFFF;
+  --mute: #52565E;
+  --line: rgb(17 17 17 / 0.14);
+  --accent: #C81E1E;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 0px;
+  --section-y: clamp(3.5rem, 2rem + 5vw, 7rem);
+  --container: min(100% - 3rem, 1500px);
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Hind Siliguri", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+:lang(bn) h1,
+:lang(bn) h2,
+:lang(bn) .display {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+:lang(bn) body,
+:lang(bn) p {
+  line-height: 1.75;
+}
