@@ -1,0 +1,284 @@
+import { type RefObject } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import { useGSAP } from "@gsap/react";
+
+/**
+ * Full GSAP choreography (no early reduce intercept) + rAF ScrollTrigger.refresh().
+ */
+export function useMotion(scope: RefObject<HTMLElement | null>, deps: unknown[] = []) {
+  useGSAP(
+    () => {
+      if (!scope.current) return;
+      const $ = (sel: string) => gsap.utils.toArray<HTMLElement>(sel, scope.current!);
+      const desktop = window.matchMedia("(min-width: 768px)").matches;
+
+      /* 0. Hero entrance on mount */
+      $("[data-hero-split]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 54, clipPath: "inset(0% 0% 100% 0%)" },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.1,
+            delay: 0.08,
+            ease: "expo.out",
+          }
+        );
+      });
+
+      $("[data-hero-reveal]").forEach((el, i) =>
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 36 },
+          { opacity: 1, y: 0, duration: 0.95, delay: 0.22 + i * 0.12, ease: "expo.out" }
+        )
+      );
+
+      /* 1. Scroll Headlines */
+      $("[data-split]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 44, clipPath: "inset(0% 0% 100% 0%)" },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.05,
+            ease: "expo.out",
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
+          }
+        );
+      });
+
+      /* 2. Fade + rise */
+      $("[data-reveal]").forEach((el) =>
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.95,
+            ease: "expo.out",
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
+          }
+        )
+      );
+
+      /* 2b. Staggered groups */
+      $("[data-stagger]").forEach((group) => {
+        const items = gsap.utils.toArray<HTMLElement>("[data-stagger-item]", group);
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          { opacity: 0, y: 44 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.95,
+            stagger: 0.12,
+            ease: "expo.out",
+            scrollTrigger: { trigger: group, start: "top 84%", once: true },
+          }
+        );
+      });
+
+      /* 2c. 3D Perspective Flip-In */
+      $("[data-flip-group]").forEach((group) => {
+        const items = gsap.utils.toArray<HTMLElement>("[data-flip-item]", group);
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          {
+            opacity: 0,
+            y: 48,
+            rotateX: 45,
+            transformPerspective: 900,
+            transformOrigin: "center top",
+          },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            duration: 1.05,
+            stagger: 0.12,
+            ease: "expo.out",
+            scrollTrigger: { trigger: group, start: "top 84%", once: true },
+          }
+        );
+      });
+
+      /* 2d. Column counter-parallax on desktop grids */
+      if (desktop) {
+        $("[data-col-parallax]").forEach((el) => {
+          const offset = Number(el.dataset.colParallax || 40);
+          if (!offset) return;
+          gsap.fromTo(
+            el,
+            { y: offset },
+            {
+              y: -offset,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
+        });
+      }
+
+      /* 2e. Horizontal curtain wipe */
+      $("[data-quote-group]").forEach((group) => {
+        const items = gsap.utils.toArray<HTMLElement>("[data-quote-item]", group);
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          { opacity: 0, x: -32, clipPath: "inset(0% 100% 0% 0%)" },
+          {
+            opacity: 1,
+            x: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.15,
+            stagger: 0.14,
+            ease: "expo.out",
+            scrollTrigger: { trigger: group, start: "top 84%", once: true },
+          }
+        );
+      });
+
+      /* 2f. Split panels meeting in the center */
+      $("[data-split-panels]").forEach((group) => {
+        const left = group.querySelector<HTMLElement>("[data-panel-left]");
+        const right = group.querySelector<HTMLElement>("[data-panel-right]");
+        if (left) {
+          gsap.fromTo(
+            left,
+            { opacity: 0, x: desktop ? -64 : -24 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1.1,
+              ease: "expo.out",
+              scrollTrigger: { trigger: group, start: "top 84%", once: true },
+            }
+          );
+        }
+        if (right) {
+          gsap.fromTo(
+            right,
+            { opacity: 0, x: desktop ? 64 : 24 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1.1,
+              ease: "expo.out",
+              scrollTrigger: { trigger: group, start: "top 84%", once: true },
+            }
+          );
+        }
+      });
+
+      /* 3. Image wipe + scale 1.24 -> 1 */
+      $("[data-img-reveal]").forEach((frame) => {
+        const inner = frame.querySelector("img");
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: frame, start: "top 84%", once: true },
+        });
+        tl.fromTo(
+          frame,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power4.inOut" }
+        );
+        if (inner) {
+          tl.fromTo(inner, { scale: 1.24 }, { scale: 1, duration: 1.45, ease: "expo.out" }, 0);
+        }
+      });
+
+      /* 4. Parallax inside fixed frame */
+      const drift = desktop ? 8 : 6;
+      $("[data-parallax]").forEach((frame) => {
+        const inner = frame.querySelector("img");
+        if (!inner) return;
+        gsap.fromTo(
+          inner,
+          { yPercent: -drift },
+          {
+            yPercent: drift,
+            ease: "none",
+            scrollTrigger: {
+              trigger: frame,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      });
+
+      /* 5. Statement highlight (line-by-line 12% -> 100% opacity scrub) */
+      $("[data-highlight]").forEach((el) => {
+        SplitText.create(el, {
+          type: "lines",
+          autoSplit: true,
+          onSplit: (self) =>
+            gsap.fromTo(
+              self.lines,
+              { opacity: 0.12 },
+              {
+                opacity: 1,
+                stagger: 0.35,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 85%",
+                  end: "center 35%",
+                  scrub: 0.4,
+                },
+              }
+            ),
+        });
+      });
+
+      /* 6. Scrubbed aperture-to-full-bleed */
+      $("[data-grow]").forEach((section) => {
+        const frame = section.querySelector<HTMLElement>(".frame");
+        if (!frame) return;
+        const inner = frame.querySelector("img");
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: section,
+            start: "top 85%",
+            end: "center 35%",
+            scrub: 0.45,
+            refreshPriority: 1,
+          },
+        });
+        tl.fromTo(
+          frame,
+          { clipPath: desktop ? "inset(14% 18% 14% 18%)" : "inset(8% 6% 8% 6%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1 },
+          0
+        );
+        if (inner) {
+          tl.fromTo(inner, { scale: 1.22 }, { scale: 1, duration: 1 }, 0);
+        }
+      });
+
+      const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => {
+        cancelAnimationFrame(rafId);
+      };
+    },
+    { scope, dependencies: deps, revertOnUpdate: true }
+  );
+}
+
+export const refreshMotion = () => ScrollTrigger.refresh();

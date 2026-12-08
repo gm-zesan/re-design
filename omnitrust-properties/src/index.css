@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --font-display: "Newsreader", "Noto Serif Bengali", serif;
+  --font-sans: "DM Sans", "Hind Siliguri", system-ui, sans-serif;
+
+  --color-ink: var(--ink);
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-mute: var(--mute);
+  --color-accent: var(--accent);
+  --color-emerald: var(--emerald);
+
+  --text-hero: clamp(2.85rem, 1.9rem + 5.6vw, 7.25rem);
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.03em;
+
+  --text-title: clamp(2.15rem, 1.45rem + 3.5vw, 4.75rem);
+  --text-title--line-height: 0.98;
+  --text-title--letter-spacing: -0.03em;
+
+  --text-statement: clamp(1.7rem, 1.2rem + 2.4vw, 3.5rem);
+  --text-statement--line-height: 1.1;
+  --text-statement--letter-spacing: -0.02em;
+
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.45vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+
+  --text-label: 0.75rem;
+  --text-label--letter-spacing: 0.12em;
+
+  --spacing-section: var(--section-y);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-ui: var(--radius);
+}
+
+[data-img-reveal],
+[data-parallax],
+[data-grow] .frame {
+  overflow: hidden;
+}
+
+[data-parallax] img {
+  height: 120%;
+  margin-top: -10%;
+  object-fit: cover;
+}
+
+.page-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--ink);
+  display: none;
+}
+
+.btn {
+  transition: background-color 0.3s var(--ease-ui), color 0.3s var(--ease-ui),
+    border-color 0.3s var(--ease-ui), transform 0.3s var(--ease-ui);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.link-underline {
+  background: linear-gradient(currentColor 0 0) no-repeat right bottom / 0 1px;
+  transition: background-size 0.5s var(--ease-out);
+}
+.link-underline:hover {
+  background-position: left bottom;
+  background-size: 100% 1px;
+}
+
+.media-frame {
+  overflow: hidden;
+}
+.media-frame img {
+  transition: transform 0.9s var(--ease-out);
+}
+.group:hover .media-frame img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .media-frame img {
+    transform: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .group:hover .media-frame img {
+    transform: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

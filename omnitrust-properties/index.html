@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omnitrust Properties Ltd. — Trusted Real Estate &amp; Development Company</title>
+    <meta
+      name="description"
+      content="Omnitrust Properties Ltd. builds sustainable residential and commercial communities across Dhaka with integrity, innovation, and architectural excellence."
+    />
+    <link rel="icon" type="image/png" href="/images/omnitrust-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Hind+Siliguri:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Noto+Serif+Bengali:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add(
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "motion-reduce"
+            : "motion-ok",
+          "js-pending"
+        );
+        window.__failsafe = setTimeout(function () {
+          d.classList.remove("js-pending");
+          d.classList.add("no-gsap");
+        }, 2500);
+      })();
+    </script>
+    <style>
+      .motion-ok.js-pending [data-reveal],
+      .motion-ok.js-pending [data-img-reveal],
+      .motion-ok.js-pending [data-split] {
+        opacity: 0;
+      }
+      @supports (animation-timeline: view()) {
+        .motion-ok.no-gsap [data-reveal] {
+          animation: fadeUp linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 25%;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

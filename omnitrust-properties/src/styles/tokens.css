@@ -1,0 +1,45 @@
+:root {
+  /* Logo-derived palette: Deep Cobalt Navy (#132B4F) on Cool Mineral Limestone (#F7F8FA / #FFFFFF) + Architectural Bronze (#7C5318) */
+  --ink: #132B4F;
+  --ground: #F7F8FA;
+  --surface: #FFFFFF;
+  --mute: #4A586E;
+  --line: rgb(19 43 79 / 0.14);
+  --accent: #7C5318;
+  --emerald: #216E3B;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 0px;
+  --section-y: clamp(3.5rem, 2rem + 5vw, 7rem);
+  --container: min(100% - 3rem, 1500px);
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+:lang(bn) h1,
+:lang(bn) h2,
+:lang(bn) .display {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+:lang(bn) body,
+:lang(bn) p {
+  line-height: 1.75;
+}

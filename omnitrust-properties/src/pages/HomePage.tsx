@@ -1,0 +1,362 @@
+import { useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { company } from "../data/company";
+import { projects } from "../data/projects";
+import { useLang } from "../i18n/LanguageContext";
+import { useMotion } from "../motion/useMotion";
+import SafeImage from "../components/SafeImage";
+import TransitionLink from "../components/TransitionLink";
+import ProjectCard from "../components/ProjectCard";
+
+export default function HomePage() {
+  const { t } = useLang();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useMotion(rootRef);
+
+  const ongoing = projects.filter((p) => p.status === "ongoing");
+  const handover = projects.filter((p) => p.status === "handover");
+
+  return (
+    <main id="main-content" ref={rootRef} className="pt-[76px]">
+      {/* 1. Omnitrust Signature 4-Panel Expanding Architectural Accordion Hero */}
+      <section className="mx-auto max-w-[1500px] px-6 lg:px-12 pt-10 lg:pt-14 pb-12 border-b border-[var(--line)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-8">
+          <div className="lg:col-span-8">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium mb-3">
+              {t(company.tagline.en, company.tagline.bn)}
+            </p>
+            <h1
+              data-hero-split
+              className="font-display text-hero font-normal tracking-[-0.03em] text-ink"
+            >
+              {t(
+                "Trusted communities built for lasting value.",
+                "দীর্ঘস্থায়ী মূল্যের জন্য বিশ্বস্ত আবাসন।"
+              )}
+            </h1>
+          </div>
+          <div data-hero-reveal className="lg:col-span-4 space-y-4">
+            <p className="text-[16px] text-mute leading-relaxed">
+              {t(company.homeSubcopy.en, company.homeSubcopy.bn)}
+            </p>
+            <TransitionLink
+              to="/service"
+              className="btn h-11 px-6 bg-ink text-surface text-[14px] font-medium inline-flex items-center gap-2 hover:bg-ink/90"
+            >
+              <span>{t("Explore Projects", "প্রকল্পসমূহ দেখুন")}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </TransitionLink>
+          </div>
+        </div>
+
+        {/* Desktop 4-Panel Expanding Gallery (Mobile stacks cleanly) */}
+        <div
+          data-hero-reveal
+          className="hidden md:flex h-[520px] gap-2 overflow-hidden"
+        >
+          {company.heroSlides.map((slide, idx) => {
+            const expanded = activeSlide === idx;
+            return (
+              <div
+                key={slide.slug}
+                onMouseEnter={() => setActiveSlide(idx)}
+                onClick={() => setActiveSlide(idx)}
+                className="relative h-full overflow-hidden cursor-pointer border border-[var(--line)] transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                style={{ flexGrow: expanded ? 4.2 : 1, flexBasis: 0 }}
+              >
+                <SafeImage
+                  src={slide.image}
+                  alt={slide.title}
+                  fallbackLabel={slide.title}
+                  fetchPriority={idx === 0 ? "high" : undefined}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    expanded
+                      ? "bg-gradient-to-t from-[#132B4F]/85 via-[#132B4F]/20 to-transparent"
+                      : "bg-[#132B4F]/45"
+                  }`}
+                  aria-hidden="true"
+                />
+                <div className="relative z-10 h-full flex flex-col justify-between p-5 text-surface">
+                  <span className="text-[12px] uppercase tracking-[0.14em] text-white/85">
+                    0{idx + 1} · {t(slide.label, slide.labelBn)}
+                  </span>
+                  {expanded && (
+                    <div className="flex items-end justify-between gap-4">
+                      <div>
+                        <p className="text-[12px] uppercase tracking-[0.12em] text-white/80">
+                          {slide.area}
+                        </p>
+                        <h2 className="font-display text-3xl font-normal text-white">
+                          {slide.title}
+                        </h2>
+                      </div>
+                      <TransitionLink
+                        to={`/projects/${slide.slug}`}
+                        className="h-10 px-4 bg-surface text-ink text-[13px] font-medium inline-flex items-center gap-1.5 shrink-0"
+                      >
+                        <span>{t("View", "দেখুন")}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </TransitionLink>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Mobile Lead Hero Image */}
+        <div className="md:hidden">
+          <TransitionLink
+            to={`/projects/${company.heroSlides[0].slug}`}
+            className="block relative aspect-[4/3] border border-[var(--line)] overflow-hidden"
+          >
+            <SafeImage
+              src={company.heroSlides[0].image}
+              alt={company.heroSlides[0].title}
+              fetchPriority="high"
+              className="w-full h-full object-cover"
+            />
+          </TransitionLink>
+        </div>
+      </section>
+
+      {/* 2. Brand Quote (Line-by-Line Illumination) + Who We Are */}
+      <section className="bg-surface py-section border-b border-[var(--line)]">
+        <div className="mx-auto max-w-[1500px] px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
+              {t("Who We Are", "আমাদের পরিচিতি")}
+            </p>
+            <h2
+              data-highlight
+              className="font-display text-statement font-normal tracking-[-0.02em] text-ink"
+            >
+              {t(company.brandQuote.en, company.brandQuote.bn)}
+            </h2>
+            <p data-reveal className="text-[17px] text-mute leading-relaxed max-w-2xl">
+              {t(company.whoWeAre.en, company.whoWeAre.bn)}
+            </p>
+            <TransitionLink
+              to="/about"
+              className="btn h-11 px-6 border border-[var(--line)] inline-flex items-center gap-2 text-[14px] font-medium hover:border-ink"
+            >
+              <span>{t("Vision, Mission & Board", "ভিশন, মিশন ও পরিচালনা পর্ষদ")}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </TransitionLink>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div data-img-reveal className="aspect-[4/5] bg-ground border border-[var(--line)]">
+              <SafeImage
+                src={company.homeFeatureImage}
+                alt="Omnitrust Properties architectural showcase"
+                fallbackLabel="Omnitrust Properties Ltd."
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Professional Services (5 Pillars with 3D Flip-In & Subtle Architectural Backdrop) */}
+      <section className="relative py-section border-b border-[var(--line)] overflow-hidden">
+        <div data-parallax className="absolute inset-0 w-full h-full pointer-events-none">
+          <SafeImage
+            src="https://www.omnitrust.com.bd/hero03.png"
+            alt=""
+            loading="lazy"
+            className="w-full h-full object-cover opacity-[0.06]"
+          />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1500px] px-6 lg:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[var(--line)]">
+            <div>
+              <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
+                {t("Our Expertise", "আমাদের দক্ষতা")}
+              </p>
+              <h2 data-split className="mt-2 font-display text-title font-normal tracking-[-0.03em]">
+                {t(
+                  "Real Estate & Development Services",
+                  "রিয়েল এস্টেট ও উন্নয়ন সেবাসমূহ"
+                )}
+              </h2>
+            </div>
+            <TransitionLink
+              to="/service"
+              className="btn h-11 px-5 border border-[var(--line)] inline-flex items-center gap-2 text-[14px] font-medium hover:border-ink self-start"
+            >
+              <span>{t("All Services", "সকল সেবা")}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </TransitionLink>
+          </div>
+
+          <div data-flip-group className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {company.services.map((srv) => (
+              <div
+                key={srv.index}
+                data-flip-item
+                className="bg-surface border border-[var(--line)] p-7 space-y-3"
+              >
+                <span className="text-[12px] uppercase tracking-[0.12em] text-accent font-medium tabular-nums">
+                  {srv.index}
+                </span>
+                <h3 className="font-display text-2xl font-normal text-ink">
+                  {t(srv.title, srv.titleBn)}
+                </h3>
+                <p className="text-[15px] text-mute leading-relaxed">
+                  {t(srv.detail, srv.detailBn)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Ongoing & Handover Projects Showcase (No Home Tabs) */}
+      <section className="bg-surface py-section border-b border-[var(--line)]">
+        <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
+          <div className="pb-8 border-b border-[var(--line)] flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p className="text-[12px] uppercase tracking-[0.14em] text-emerald font-medium">
+                {t("Ongoing Developments", "চলমান প্রকল্পসমূহ")}
+              </p>
+              <h2 data-split className="mt-2 font-display text-title font-normal tracking-[-0.03em]">
+                {t("Mirpur & Bashundhara R/A", "মিরপুর ও বসুন্ধরা আবাসিক এলাকা")}
+              </h2>
+            </div>
+            <p className="text-[15px] text-mute">
+              {t("2 Active Developments", "২টি চলমান প্রকল্প")}
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-10">
+            {ongoing.map((project) => (
+              <ProjectCard key={project.slug} project={project} aspect="landscape" />
+            ))}
+          </div>
+
+          {/* 5 Handover Projects */}
+          <div className="mt-20 pt-12 border-t border-[var(--line)]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
+                  {t("Delivered Portfolio", "হস্তান্তরিত প্রকল্পসমূহ")}
+                </p>
+                <h2 data-split className="mt-2 font-display text-4xl font-normal tracking-[-0.02em]">
+                  {t("Handover Projects", "হস্তান্তরিত স্থাপনাসমূহ")}
+                </h2>
+              </div>
+              <span className="text-[14px] text-mute tabular-nums">
+                {t("5 Completed Landmarks", "৫টি সমাপ্ত প্রকল্প")}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {handover.map((project, idx) => (
+                <div key={project.slug} data-col-parallax={idx % 3 === 1 ? "32" : "0"}>
+                  <ProjectCard project={project} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Chairman Message Editorial Split */}
+      <section className="mx-auto max-w-[1500px] px-6 lg:px-12 py-section border-b border-[var(--line)]">
+        <div data-split-panels className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div data-panel-left className="lg:col-span-5">
+            <div className="aspect-[4/5] bg-surface border border-[var(--line)] overflow-hidden">
+              <SafeImage
+                src={company.chairman.photo}
+                alt={company.chairman.name}
+                fallbackLabel={company.chairman.name}
+                loading="lazy"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+          <div data-panel-right className="lg:col-span-7 space-y-5">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
+              {t("Chairman Message", "চেয়ারম্যানের বার্তা")}
+            </p>
+            <h2 className="font-display text-4xl font-normal tracking-[-0.02em] text-ink">
+              {company.chairman.name}
+            </h2>
+            <p className="text-[14px] text-mute">
+              {company.chairman.credentials} · {company.chairman.affiliation}
+            </p>
+            <blockquote className="text-[17px] text-ink/85 leading-relaxed border-l-2 border-accent pl-5">
+              “{company.chairman.message[0]}”
+            </blockquote>
+            <TransitionLink
+              to="/about"
+              className="btn h-11 px-6 border border-[var(--line)] inline-flex items-center gap-2 text-[14px] font-medium hover:border-ink"
+            >
+              <span>{t("Read Full Message & Board", "সম্পূর্ণ বার্তা ও পরিচালনা পর্ষদ")}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </TransitionLink>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Dual Offices & Embedded Google Map */}
+      <section className="bg-surface py-section">
+        <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
+          <div data-split-panels className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-10">
+            <div data-panel-left className="lg:col-span-5 space-y-4">
+              <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
+                {t("Visit Our Offices", "আমাদের অফিসসমূহ")}
+              </p>
+              <h2 className="font-display text-4xl font-normal tracking-[-0.02em]">
+                {t("Let’s Find Your Dream Property", "আপনার স্বপ্নের প্রপার্টি খুঁজে নিন")}
+              </h2>
+            </div>
+
+            <div data-panel-right className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="border border-[var(--line)] bg-ground p-5 space-y-1.5">
+                <span className="text-[12px] uppercase tracking-[0.12em] text-accent font-medium">
+                  {t("Corporate Office", "কর্পোরেট অফিস")}
+                </span>
+                <p className="text-[15px] text-ink leading-relaxed">
+                  {t(company.contact.corporateOffice, company.contact.corporateOfficeBn)}
+                </p>
+              </div>
+              <div className="border border-[var(--line)] bg-ground p-5 space-y-1.5">
+                <span className="text-[12px] uppercase tracking-[0.12em] text-accent font-medium">
+                  {t("Bashundhara Office", "বসুন্ধরা অফিস")}
+                </span>
+                <p className="text-[15px] text-ink leading-relaxed">
+                  {t(company.contact.bashundharaOffice, company.contact.bashundharaOfficeBn)}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            data-reveal
+            className="w-full h-[420px] border border-[var(--line)] bg-ground overflow-hidden"
+          >
+            <iframe
+              src={company.contact.mapEmbedUrl}
+              title="Omnitrust Properties Ltd. Location Map"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
