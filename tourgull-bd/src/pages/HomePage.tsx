@@ -228,11 +228,9 @@ export default function HomePage() {
           </TransitionLink>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
-          {toursAndOffers.map((item, idx) => (
-            <div key={item.slug} className={idx % 2 === 1 ? "md:mt-16" : ""}>
-              <PackageCard item={item} aspect={idx % 2 === 0 ? "landscape" : "portrait"} />
-            </div>
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-14">
+          {toursAndOffers.map((item) => (
+            <PackageCard key={item.slug} item={item} aspect="landscape" />
           ))}
         </div>
 
@@ -336,7 +334,7 @@ export default function HomePage() {
             <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
               {t("Wall of Love & Partners", "যাত্রীদের মতামত ও অংশীদার")}
             </p>
-            <h2 data-split className="font-display text-4xl font-normal tracking-[-0.02em]">
+            <h2 data-highlight className="font-display text-4xl font-normal tracking-[-0.02em]">
               {t("Hear first-hand from our community.", "আমাদের ভ্রমণকারীদের অভিজ্ঞতা।")}
             </h2>
             <div className="flex flex-wrap items-center gap-6 pt-2">
@@ -358,7 +356,7 @@ export default function HomePage() {
                 <span className="text-[11px] uppercase tracking-[0.14em] text-accent font-medium">
                   {rev.platform} · ★★★★★
                 </span>
-                <p className="font-display text-2xl text-ink leading-snug">“{rev.quote}”</p>
+                <p data-highlight className="font-display text-2xl text-ink leading-snug">“{rev.quote}”</p>
                 <p className="text-[13px] text-mute">
                   {rev.author} ({rev.handle})
                 </p>
@@ -399,7 +397,7 @@ export default function HomePage() {
             <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
               {t("Map View", "ম্যাপ ভিউ")}
             </p>
-            <h2 data-split className="mt-2 font-display text-4xl font-normal tracking-[-0.02em] mb-8">
+            <h2 data-highlight className="mt-2 font-display text-4xl font-normal tracking-[-0.02em] mb-8">
               {t("Explore All Travel Deals", "সকল ভ্রমণ অফার ম্যাপে দেখুন")}
             </h2>
             <div data-reveal className="w-full h-[400px] bg-surface overflow-hidden">
@@ -421,7 +419,7 @@ export default function HomePage() {
               <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
                 {t("Newsletter", "নিউজলেটার")}
               </p>
-              <h3 className="font-display text-3xl lg:text-4xl font-normal">
+              <h3 data-highlight className="font-display text-3xl lg:text-4xl font-normal">
                 {t(
                   "Sign Up to Reveal Secret Deals and See Price Drops",
                   "গোপন ডিল ও মূল্য ছাড়ের জন্য সাইন আপ করুন"
