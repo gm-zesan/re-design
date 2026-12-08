@@ -67,7 +67,7 @@ export default function HomePage() {
               </p>
 
               <h1
-                data-split
+                data-hero-split
                 className="font-display text-hero font-medium tracking-[-0.03em] text-ink"
               >
                 {t(
@@ -76,11 +76,11 @@ export default function HomePage() {
                 )}
               </h1>
 
-              <p data-reveal className="text-lead text-ink/85 max-w-xl">
+              <p data-hero-reveal className="text-lead text-ink/85 max-w-xl">
                 {t(company.tagline.en, company.tagline.bn)}
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div data-hero-reveal className="pt-2 flex flex-wrap items-center gap-4">
                 <TransitionLink
                   to="/projects"
                   className="btn h-12 px-7 bg-accent text-[#101113] text-[15px] font-semibold inline-flex items-center gap-2 hover:bg-accent/90"
@@ -101,7 +101,7 @@ export default function HomePage() {
             </div>
 
             {/* Interactive Flagship Switcher */}
-            <div data-reveal className="lg:col-span-5 space-y-3">
+            <div data-hero-reveal className="lg:col-span-5 space-y-3">
               <TransitionLink
                 to={`/projects/${activeHero.slug}`}
                 className="block group border border-white/20 bg-[#101113]/85 backdrop-blur-sm"
@@ -201,6 +201,7 @@ export default function HomePage() {
                 key={cat.title}
                 to={cat.to}
                 data-stagger-item
+                data-img-reveal
                 className="group relative aspect-[4/3] overflow-hidden border border-[var(--line)] bg-ground flex items-end"
               >
                 <SafeImage
@@ -325,11 +326,11 @@ export default function HomePage() {
               </TransitionLink>
             </div>
 
-            <div data-stagger className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div data-flip-group className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
               {company.whyChooseUs.map((item) => (
                 <div
                   key={item.index}
-                  data-stagger-item
+                  data-flip-item
                   className="border border-[var(--line)] bg-surface/90 backdrop-blur-sm p-6 space-y-2.5"
                 >
                   <span className="font-mono text-[12px] text-accent-ink tabular-nums">
@@ -352,11 +353,11 @@ export default function HomePage() {
               {t("Our Specializations", "আমাদের বিশেষায়িত ক্ষেত্রসমূহ")}
             </p>
             <div
-              data-stagger
+              data-quote-group
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--line)] border border-[var(--line)]"
             >
               {company.specializations.map((sp) => (
-                <div key={sp.code} data-stagger-item className="bg-surface/95 p-6 space-y-2">
+                <div key={sp.code} data-quote-item className="bg-surface/95 p-6 space-y-2">
                   <span className="font-mono text-[11px] text-accent-ink">{sp.code}</span>
                   <h3 className="font-display text-xl font-medium text-ink">
                     {t(sp.title, sp.titleBn)}
@@ -423,16 +424,16 @@ export default function HomePage() {
           className="absolute inset-0 w-full h-full object-cover opacity-12 pointer-events-none"
         />
         <div className="relative z-10 mx-auto max-w-[1500px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-8">
-            <div className="lg:col-span-6 space-y-3">
+          <div data-split-panels className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-8">
+            <div data-panel-left className="lg:col-span-6 space-y-3">
               <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent-ink">
                 {t("Corporate Location", "কর্পোরেট অবস্থান")}
               </p>
-              <h2 data-split className="font-display text-4xl font-medium tracking-[-0.02em]">
+              <h2 className="font-display text-4xl font-medium tracking-[-0.02em]">
                 {t("Visit Max Building Technologies Limited", "ম্যাক্স বিল্ডিং টেকনোলজিস লিমিটেড")}
               </h2>
             </div>
-            <div className="lg:col-span-6 lg:text-right space-y-2">
+            <div data-panel-right className="lg:col-span-6 lg:text-right space-y-2">
               <p className="text-[16px] text-ink">
                 {t(company.contact.officeAddress, company.contact.officeAddressBn)}
               </p>

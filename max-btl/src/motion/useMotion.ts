@@ -5,13 +5,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
 /**
- * One hook per page. Mark up elements with data attributes:
- *  data-split          line-mask headline            data-img-reveal   image wipe + scale 1.25 -> 1
- *  data-reveal         fade + 40px rise              data-stagger      staggered [data-stagger-item] children
- *  data-parallax       image drifts +-8% in frame    data-line         hairline draws left -> right
- *  data-highlight      words illuminate on scrub     data-count="2007" number counter
- *  data-grow           SIGNATURE: pinned/scrubbed split-word aperture-to-full-bleed
- *  data-col-parallax   middle/offset column counter-parallax on desktop scroll
+ * One hook per page. Direct useGSAP context (no nested matchMedia conflicts).
  */
 export function useMotion(scope: RefObject<HTMLElement | null>, deps: unknown[] = []) {
   useGSAP(
@@ -19,188 +13,221 @@ export function useMotion(scope: RefObject<HTMLElement | null>, deps: unknown[] 
       if (!scope.current) return;
       const $ = (sel: string) => gsap.utils.toArray<HTMLElement>(sel, scope.current!);
 
-      const once = (trigger: Element, vh = 0.72) => ({
-        trigger,
-        once: true,
-        start: () =>
-          Math.min(
-            trigger.getBoundingClientRect().top + window.scrollY - window.innerHeight * vh,
-            Math.max(0, ScrollTrigger.maxScroll(window) - 2)
-          ),
-      });
-
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const desktop = window.matchMedia("(min-width: 768px)").matches;
 
-      if (reduce) {
-        $(
-          "[data-reveal],[data-stagger-item],[data-split],[data-img-reveal],[data-highlight],[data-grow]"
-        ).forEach((el) =>
-          gsap.fromTo(
-            el,
-            { opacity: 0 },
-            { opacity: 1, duration: 0.5, ease: "none", scrollTrigger: once(el) }
-          )
+      /* 0. Immediate Hero entrance on mount */
+      $("[data-hero-split]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 54, clipPath: "inset(0% 0% 100% 0%)" },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.1,
+            delay: 0.08,
+            ease: "expo.out",
+          }
         );
-        return;
-      }
-
-      /* 0. SIGNATURE: Pinned Split-Word Aperture-to-Full-Bleed (desktop pinned, mobile scrubbed) */
-      $("[data-grow]").forEach((section) => {
-        const frame = section.querySelector<HTMLElement>(".frame");
-        if (!frame) return;
-        const img = frame.querySelector("img");
-        const wordLeft = section.querySelector<HTMLElement>("[data-grow-left]");
-        const wordRight = section.querySelector<HTMLElement>("[data-grow-right]");
-
-        const tl = gsap.timeline({
-          scrollTrigger: desktop
-            ? {
-                trigger: section,
-                start: "top top",
-                end: "+=85%",
-                pin: true,
-                scrub: 0.55,
-                anticipatePin: 1,
-                refreshPriority: 1,
-              }
-            : {
-                trigger: section,
-                start: "top 82%",
-                end: "top 15%",
-                scrub: 0.55,
-                refreshPriority: 1,
-              },
-        });
-
-        tl.fromTo(
-          frame,
-          { clipPath: desktop ? "inset(16% 26% 16% 26%)" : "inset(10% 8% 10% 8%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", ease: "none", duration: 1 },
-          0
-        );
-        if (img) {
-          tl.fromTo(img, { scale: 1.28 }, { scale: 1, ease: "none", duration: 1 }, 0);
-        }
-        if (desktop && wordLeft) {
-          tl.fromTo(
-            wordLeft,
-            { xPercent: 0, opacity: 1 },
-            { xPercent: -65, opacity: 0.08, ease: "none", duration: 1 },
-            0
-          );
-        }
-        if (desktop && wordRight) {
-          tl.fromTo(
-            wordRight,
-            { xPercent: 0, opacity: 1 },
-            { xPercent: 65, opacity: 0.08, ease: "none", duration: 1 },
-            0
-          );
-        }
       });
 
-      /* 1. Line-mask headlines */
+      $("[data-hero-reveal]").forEach((el, i) =>
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.95,
+            delay: 0.22 + i * 0.12,
+            ease: "expo.out",
+          }
+        )
+      );
+
+      /* 1. Scroll Headlines (mask-reveal + rise) */
       $("[data-split]").forEach((el) => {
-        SplitText.create(el, {
-          type: "lines",
-          mask: "lines",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.fromTo(
-              self.lines,
-              { yPercent: 115 },
-              {
-                yPercent: 0,
-                duration: 1.15,
-                ease: "expo.out",
-                stagger: 0.09,
-                scrollTrigger: once(el, 0.82),
-              }
-            ),
-        });
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 44, clipPath: "inset(0% 0% 100% 0%)" },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.05,
+            ease: "expo.out",
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
+          }
+        );
       });
 
       /* 2. Fade + rise */
       $("[data-reveal]").forEach((el) =>
         gsap.fromTo(
           el,
-          { opacity: 0, y: 56, scale: 0.97 },
+          { opacity: 0, y: 40 },
           {
             opacity: 1,
             y: 0,
-            scale: 1,
-            duration: 1.05,
+            duration: 0.95,
             ease: "expo.out",
-            scrollTrigger: once(el, 0.74),
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
           }
         )
       );
 
-      /* 2b. Staggered grid/list items */
-      $("[data-stagger]").forEach((container) => {
-        const items = gsap.utils.toArray<HTMLElement>("[data-stagger-item]", container);
+      /* 2b. Staggered groups */
+      $("[data-stagger]").forEach((group) => {
+        const items = gsap.utils.toArray<HTMLElement>("[data-stagger-item]", group);
         if (!items.length) return;
         gsap.fromTo(
           items,
-          { opacity: 0, y: 52, scale: 0.96 },
+          { opacity: 0, y: 44 },
           {
             opacity: 1,
             y: 0,
-            scale: 1,
-            duration: 1.0,
-            stagger: 0.11,
+            duration: 0.95,
+            stagger: 0.14,
             ease: "expo.out",
-            scrollTrigger: once(container, 0.74),
+            scrollTrigger: { trigger: group, start: "top 84%", once: true },
           }
         );
       });
 
-      /* 3. Image wipe + scale 1.25 -> 1 */
-      $("[data-img-reveal]").forEach((frame) => {
-        const img = frame.querySelector("img");
-        const tl = gsap.timeline({ scrollTrigger: once(frame, 0.82) });
-        tl.fromTo(
-          frame,
-          { clipPath: "inset(100% 0% 0% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.35, ease: "power4.inOut" }
-        );
-        if (img) {
-          tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.55, ease: "expo.out" }, 0);
-        }
-      });
-
-      /* 4. Parallax inside fixed frame */
-      const drift = desktop ? 8 : 6;
-      $("[data-parallax]").forEach((frame) => {
-        const media = frame.querySelector("img, video");
-        if (!media) return;
+      /* 2c. 3D Perspective Flip-In for architectural cards */
+      $("[data-flip-group]").forEach((group) => {
+        const items = gsap.utils.toArray<HTMLElement>("[data-flip-item]", group);
+        if (!items.length) return;
         gsap.fromTo(
-          media,
-          { yPercent: -drift },
+          items,
           {
-            yPercent: drift,
-            ease: "none",
-            scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
+            opacity: 0,
+            y: 48,
+            rotateX: 45,
+            transformPerspective: 900,
+            transformOrigin: "center top",
+          },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            duration: 1.05,
+            stagger: 0.12,
+            ease: "expo.out",
+            scrollTrigger: { trigger: group, start: "top 84%", once: true },
           }
         );
       });
 
-      /* 4b. Column counter-parallax on desktop grids */
+      /* 2d. Column counter-parallax on desktop grids */
       if (desktop) {
         $("[data-col-parallax]").forEach((el) => {
           const offset = Number(el.dataset.colParallax || 44);
+          if (!offset) return;
           gsap.fromTo(
             el,
             { y: offset },
             {
               y: -offset,
               ease: "none",
-              scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
+              scrollTrigger: {
+                trigger: el,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
             }
           );
         });
       }
+
+      /* 2e. Horizontal curtain wipe */
+      $("[data-quote-group]").forEach((group) => {
+        const items = gsap.utils.toArray<HTMLElement>("[data-quote-item]", group);
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          { opacity: 0, x: -32, clipPath: "inset(0% 100% 0% 0%)" },
+          {
+            opacity: 1,
+            x: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.15,
+            stagger: 0.14,
+            ease: "expo.out",
+            scrollTrigger: { trigger: group, start: "top 84%", once: true },
+          }
+        );
+      });
+
+      /* 2f. Split panels meeting in the center */
+      $("[data-split-panels]").forEach((group) => {
+        const left = group.querySelector<HTMLElement>("[data-panel-left]");
+        const right = group.querySelector<HTMLElement>("[data-panel-right]");
+        if (left) {
+          gsap.fromTo(
+            left,
+            { opacity: 0, x: desktop ? -64 : -24 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1.1,
+              ease: "expo.out",
+              scrollTrigger: { trigger: group, start: "top 84%", once: true },
+            }
+          );
+        }
+        if (right) {
+          gsap.fromTo(
+            right,
+            { opacity: 0, x: desktop ? 64 : 24 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1.1,
+              ease: "expo.out",
+              scrollTrigger: { trigger: group, start: "top 84%", once: true },
+            }
+          );
+        }
+      });
+
+      /* 3. Image wipe + scale 1.24 -> 1 */
+      $("[data-img-reveal]").forEach((frame) => {
+        const inner = frame.querySelector("img, .media-inner");
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: frame, start: "top 84%", once: true },
+        });
+        tl.fromTo(
+          frame,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power4.inOut" }
+        );
+        if (inner) {
+          tl.fromTo(inner, { scale: 1.24 }, { scale: 1, duration: 1.45, ease: "expo.out" }, 0);
+        }
+      });
+
+      /* 4. Parallax inside fixed frame */
+      const drift = desktop ? 8 : 6;
+      $("[data-parallax]").forEach((frame) => {
+        const inner = frame.querySelector("img, video, .media-inner");
+        if (!inner) return;
+        gsap.fromTo(
+          inner,
+          { yPercent: -drift },
+          {
+            yPercent: drift,
+            ease: "none",
+            scrollTrigger: {
+              trigger: frame,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      });
 
       /* 5. Hairlines */
       $("[data-line]").forEach((el) =>
@@ -210,31 +237,35 @@ export function useMotion(scope: RefObject<HTMLElement | null>, deps: unknown[] 
           {
             scaleX: 1,
             transformOrigin: "left center",
-            duration: 1.15,
+            duration: 1.2,
             ease: "expo.out",
-            scrollTrigger: once(el, 0.88),
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
           }
         )
       );
 
-      /* 6. Word-by-word thesis illumination */
+      /* 6. Statement highlight (line-by-line 12% -> 100% opacity scrub) */
       $("[data-highlight]").forEach((el) => {
-        const split = SplitText.create(el, { type: "words" });
-        gsap.fromTo(
-          split.words,
-          { opacity: 0.16 },
-          {
-            opacity: 1,
-            stagger: 0.08,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 82%",
-              end: "bottom 48%",
-              scrub: 0.3,
-            },
-          }
-        );
+        SplitText.create(el, {
+          type: "lines",
+          autoSplit: true,
+          onSplit: (self) =>
+            gsap.fromTo(
+              self.lines,
+              { opacity: 0.12 },
+              {
+                opacity: 1,
+                stagger: 0.35,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 85%",
+                  end: "center 35%",
+                  scrub: 0.4,
+                },
+              }
+            ),
+        });
       });
 
       /* 7. Counters */
@@ -243,12 +274,13 @@ export function useMotion(scope: RefObject<HTMLElement | null>, deps: unknown[] 
       );
       $("[data-count]").forEach((el) => {
         const target = Number(el.dataset.count);
+        if (Number.isNaN(target)) return;
         const o = { v: 0 };
         gsap.to(o, {
           v: target,
           duration: 1.6,
           ease: "power2.out",
-          scrollTrigger: once(el, 0.85),
+          scrollTrigger: { trigger: el, start: "top 86%", once: true },
           onUpdate: () => {
             el.textContent = fmt.format(Math.round(o.v));
           },
@@ -257,6 +289,37 @@ export function useMotion(scope: RefObject<HTMLElement | null>, deps: unknown[] 
           },
         });
       });
+
+      /* SIGNATURE: Scrubbed aperture-to-full-bleed */
+      $("[data-grow]").forEach((section) => {
+        const frame = section.querySelector<HTMLElement>(".frame");
+        if (!frame) return;
+        const inner = frame.querySelector("img, video");
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: section,
+            start: "top 85%",
+            end: "center 35%",
+            scrub: 0.45,
+            refreshPriority: 1,
+          },
+        });
+        tl.fromTo(
+          frame,
+          { clipPath: desktop ? "inset(14% 18% 14% 18%)" : "inset(8% 6% 8% 6%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1 },
+          0
+        );
+        if (inner) {
+          tl.fromTo(inner, { scale: 1.22 }, { scale: 1, duration: 1 }, 0);
+        }
+      });
+
+      const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => {
+        cancelAnimationFrame(rafId);
+      };
     },
     { scope, dependencies: deps, revertOnUpdate: true }
   );
