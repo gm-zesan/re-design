@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Max Building Technologies Limited (Max Space) — Engineering Landmarks Since 2007</title>
+    <meta
+      name="description"
+      content="Max Building Technologies Limited (Max Space), a sister concern of MAX Group, develops residential condominiums, commercial spaces, and coastal hospitality suites across Dhaka, Jolshiri Abashon, and Cox's Bazar."
+    />
+    <link rel="icon" type="image/png" href="/images/max-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600&family=Hind+Siliguri:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add(
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "motion-reduce"
+            : "motion-ok",
+          "js-pending"
+        );
+        window.__failsafe = setTimeout(function () {
+          d.classList.remove("js-pending");
+          d.classList.add("no-gsap");
+        }, 2500);
+      })();
+    </script>
+    <style>
+      .motion-ok.js-pending [data-reveal],
+      .motion-ok.js-pending [data-img-reveal],
+      .motion-ok.js-pending [data-split] {
+        opacity: 0;
+      }
+      @supports (animation-timeline: view()) {
+        .motion-ok.no-gsap [data-reveal] {
+          animation: fadeUp linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 25%;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

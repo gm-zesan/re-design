@@ -1,0 +1,46 @@
+:root {
+  /* Logo-derived architectural dark theme: Obsidian (#101113) + Warm Stone (#F2F0EA) + MAX Logo Gold (#E8DC1E) */
+  --ink: #F2F0EA;
+  --ground: #101113;
+  --surface: #181A1D;
+  --mute: #9C9A92;
+  --line: rgb(242 240 234 / 0.14);
+  --accent: #E8DC1E;
+  --accent-ink: #E8DC1E; /* 13.4:1 contrast on #101113 */
+  --accent-bronze: #9E9018;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 0px;
+  --section-y: clamp(3.5rem, 2rem + 5vw, 7rem);
+  --container: min(100% - 3rem, 1500px);
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+:lang(bn) h1,
+:lang(bn) h2,
+:lang(bn) .display {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+:lang(bn) body,
+:lang(bn) p {
+  line-height: 1.75;
+}
