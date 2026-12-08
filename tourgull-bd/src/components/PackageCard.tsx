@@ -17,7 +17,7 @@ export default function PackageCard({ item, aspect = "landscape" }: PackageCardP
       <TransitionLink to={`/package/${item.slug}`} className="block">
         <div
           data-img-reveal
-          className={`media-frame w-full bg-surface border border-[var(--line)] ${
+          className={`media-frame w-full bg-surface ${
             aspect === "portrait" ? "aspect-[4/5]" : "aspect-[16/10]"
           }`}
         >
