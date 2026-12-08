@@ -1,0 +1,58 @@
+:root {
+  /* Obsidian & Warm Travertine Architectural Palette */
+  --bg-obsidian: #0b0b0a;
+  --bg-charcoal: #141412;
+  --bg-limestone: #f2efe9;
+  --bg-sand: #e7e2d8;
+
+  --ink-light: #f2efe9;
+  --ink-light-muted: #9b968c;
+  --ink-dark: #0b0b0a;
+  --ink-dark-muted: #57534a;
+
+  --accent: #c5a46d;
+  --accent-deep: #9c7c46;
+
+  --border-dark: rgb(242 239 233 / 0.12);
+  --border-light: rgb(11 11 10 / 0.14);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+}
+
+.font-serif {
+  font-family: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:lang(bn) h1,
+:lang(bn) h2,
+:lang(bn) .font-serif {
+  letter-spacing: 0;
+  line-height: 1.24;
+}
+
+:lang(bn) body,
+:lang(bn) p {
+  line-height: 1.8;
+}
