@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ratul Properties Limited - Reliable Property Marketplace Since 2006</title>
+    <meta
+      name="description"
+      content="Ratul Properties Ltd., a sister concern of Rupayan Group, is Bangladesh's trusted property solutions provider for buying, selling, renting, and exchanging residential, commercial, and land properties."
+    />
+    <link rel="icon" href="/images/brand/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Hind+Siliguri:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add(
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "motion-reduce"
+            : "motion-ok",
+          "js-pending"
+        );
+        window.__failsafe = setTimeout(function () {
+          d.classList.remove("js-pending");
+          d.classList.add("no-gsap");
+        }, 2500);
+      })();
+    </script>
+    <style>
+      .motion-ok.js-pending [data-reveal],
+      .motion-ok.js-pending [data-img-reveal],
+      .motion-ok.js-pending [data-split] {
+        opacity: 0;
+      }
+      @supports (animation-timeline: view()) {
+        .motion-ok.no-gsap [data-reveal] {
+          animation: fadeUp linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 25%;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
