@@ -1,0 +1,44 @@
+:root {
+  /* Logo-derived palette: Botanical Seagull Pine (#0F4432) on Crisp White / Cool Mist (#F5F7F6) + Coral (#C8431F) */
+  --ink: #0F4432;
+  --ground: #F5F7F6;
+  --surface: #FFFFFF;
+  --mute: #465C52;
+  --line: rgb(15 68 50 / 0.14);
+  --accent: #C8431F;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 0px;
+  --section-y: clamp(3.5rem, 2rem + 5vw, 7rem);
+  --container: min(100% - 3rem, 1500px);
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Hind Siliguri", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+:lang(bn) h1,
+:lang(bn) h2,
+:lang(bn) .display {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+:lang(bn) body,
+:lang(bn) p {
+  line-height: 1.75;
+}
