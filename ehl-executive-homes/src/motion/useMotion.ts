@@ -209,6 +209,26 @@ export function useMotion(scope: RefObject<HTMLElement | null>, deps: unknown[] 
         }
       });
 
+      /* 8. Scroll-scrubbed architectural marquee */
+      $("[data-scroll-marquee]").forEach((section) => {
+        const track = section.querySelector<HTMLElement>("[data-scroll-marquee-track]");
+        if (!track) return;
+        gsap.fromTo(
+          track,
+          { xPercent: 0 },
+          {
+            xPercent: -25,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.65,
+            },
+          }
+        );
+      });
+
       const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
       return () => {
         cancelAnimationFrame(rafId);

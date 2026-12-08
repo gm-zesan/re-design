@@ -33,119 +33,49 @@ export default function HomePage() {
       ref={rootRef}
       className="pt-[76px] bg-[var(--bg-obsidian)] text-[var(--ink-light)]"
     >
-      {/* 1. Asymmetric 12-Col Architectural Split Hero */}
+      {/* 1. Monumental Editorial Masthead + 8/4 Cinema & Dossier Hero */}
       <section className="relative border-b border-[var(--border-dark)] overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-40 -right-40 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(197,164,109,0.12)_0%,transparent_70%)]"
+          className="pointer-events-none absolute -top-40 right-0 w-[540px] h-[540px] bg-[radial-gradient(circle,rgba(197,164,109,0.12)_0%,transparent_70%)]"
         />
-        <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14 pt-6 pb-14 lg:pt-8 lg:pb-20 relative">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14 pt-5 pb-10 lg:pt-7 lg:pb-12 relative">
           {/* Architectural Coordinate Strip */}
           <div
             data-hero-reveal
-            className="pb-5 mb-8 lg:mb-10 border-b border-[var(--border-dark)] flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[var(--ink-light-muted)]"
+            className="pb-4 mb-6 border-b border-[var(--border-dark)] flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[var(--ink-light-muted)]"
           >
-            <span>{t("Banani Block-G · Dhaka 1213", "বনানী ব্লক-জি · ঢাকা ১২১৩")}</span>
+            <span>{t("EHL — Executive Homes Limited", "ইএইচএল — এক্সিকিউটিভ হোমস লিমিটেড")}</span>
             <span className="hidden sm:inline text-[var(--accent)]">
-              23.7937° N · 90.4066° E
+              23.7937° N · 90.4066° E · Banani Block-G
             </span>
             <span>{t("Representative Study", "প্রতিনিধিত্বমূলক স্টাডি")}</span>
           </div>
 
-          {/* Split Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-7 space-y-7">
-              <p
-                data-hero-reveal
-                className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[var(--accent)]"
-              >
-                {t("EHL — Executive Homes Limited", "ইএইচএল — এক্সিকিউটিভ হোমস লিমিটেড")}
-              </p>
+          {/* Full-Width Monumental Editorial Headline */}
+          <h1
+            data-hero-split
+            className="font-serif text-[clamp(2.5rem,5.2vw,4.85rem)] leading-[0.95] tracking-[-0.025em] font-normal max-w-[1260px] mb-7 lg:mb-8"
+          >
+            {t(
+              <>
+                Tailored <span className="italic text-[var(--accent)]">Living</span> &amp;{" "}
+                <span className="italic">Shared</span> Land in Dhaka.
+              </>,
+              <>
+                ঢাকায় পরিমিত <span className="italic text-[var(--accent)]">আবাসন</span> ও{" "}
+                <span className="italic">যৌথ</span> ভূমি উন্নয়ন।
+              </>
+            )}
+          </h1>
 
-              <h1
-                data-hero-split
-                className="font-serif text-[clamp(2.9rem,6.2vw,5.6rem)] leading-[0.95] tracking-[-0.025em] font-normal"
-              >
-                {t(
-                  <>
-                    Tailored <span className="italic text-[var(--accent)]">Living</span> &amp;{" "}
-                    <span className="italic">Shared</span> Land in Dhaka.
-                  </>,
-                  <>
-                    ঢাকায় পরিমিত <span className="italic text-[var(--accent)]">আবাসন</span> ও{" "}
-                    <span className="italic">যৌথ</span> ভূমি উন্নয়ন।
-                  </>
-                )}
-              </h1>
-
-              <p
-                data-hero-reveal
-                className="max-w-xl text-base md:text-lg text-[var(--ink-light-muted)] leading-relaxed"
-              >
-                {t(
-                  "Private residential development and shared plot ownership guided personally from House-35/E (Khaja Mahal), Road-7, Block-G, Banani.",
-                  "বনানীর ব্লক-জি, রোড-৭, বাড়ি-৩৫/ই (খাজা মহল) থেকে পরিচালিত ব্যক্তিগত আবাসিক ভবন ও যৌথ ভূমি মালিকানা সমাধান।"
-                )}
-              </p>
-
-              <div
-                data-hero-reveal
-                className="pt-1 flex flex-wrap items-center gap-4"
-              >
-                <TransitionLink
-                  to="/portfolio"
-                  className="inline-flex items-center gap-3 px-7 py-4 bg-[var(--accent)] text-[var(--bg-obsidian)] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[var(--ink-light)] transition-colors"
-                >
-                  <span>{t("Explore Dossier", "ডসিয়ার দেখুন")}</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </TransitionLink>
-
-                <TransitionLink
-                  to="/contact"
-                  className="inline-flex items-center gap-3 px-7 py-4 border border-[var(--border-dark)] text-[var(--ink-light)] text-xs uppercase tracking-[0.2em] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <span>{t("Banani Consultation", "বনানী পরামর্শ")}</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </TransitionLink>
-              </div>
-
-              {/* Architectural Discipline Strip */}
-              <div
-                data-hero-reveal
-                className="pt-6 border-t border-[var(--border-dark)] grid grid-cols-3 gap-4 max-w-xl"
-              >
-                <div>
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-                    01
-                  </p>
-                  <p className="text-xs sm:text-sm text-[var(--ink-light)] mt-1">
-                    {t("Urban Residences", "আবাসিক ভবন")}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-                    02
-                  </p>
-                  <p className="text-xs sm:text-sm text-[var(--ink-light)] mt-1">
-                    {t("Shared Land", "যৌথ ভূমি")}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-                    03
-                  </p>
-                  <p className="text-xs sm:text-sm text-[var(--ink-light)] mt-1">
-                    {t("Banani Advisory", "বনানী পরামর্শ")}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Dual-Layer Architectural Window */}
-            <div className="lg:col-span-5 relative pb-4 md:pb-8">
+          {/* 8 / 4 Asymmetric Cinema Frame + Advisory Dossier */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            {/* Left 8 Cols: Wide Architectural Cinema Frame */}
+            <div className="lg:col-span-8">
               <div
                 data-img-reveal
-                className="relative aspect-[4/5] overflow-hidden bg-[var(--bg-charcoal)] border border-[var(--border-dark)]"
+                className="relative aspect-[16/10] lg:aspect-[21/10] h-full min-h-[260px] overflow-hidden bg-[var(--bg-charcoal)] border border-[var(--border-dark)]"
               >
                 <img
                   src={STUDIES.heroVertical}
@@ -156,44 +86,100 @@ export default function HomePage() {
                   fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/80 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 border-t border-[var(--border-dark)] pt-4 md:pl-44">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/90 via-[#0B0B0A]/30 to-transparent pointer-events-none" />
+                <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-2 border-t border-[var(--border-dark)] pt-3">
                   <div>
                     <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-                      {t("Advisory Seat", "প্রধান কার্যালয়")}
+                      {t("Advisory Seat · Banani", "প্রধান কার্যালয় · বনানী")}
                     </p>
-                    <p className="font-serif text-lg text-[var(--ink-light)]">
-                      House-35/E · Khaja Mahal
+                    <p className="font-serif text-base sm:text-lg text-[var(--ink-light)]">
+                      House-35/E (Khaja Mahal) · Road-7
                     </p>
                   </div>
                   <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--ink-light-muted)]">
-                    Lift-3
+                    Block-G · Dhaka 1213
                   </span>
                 </div>
               </div>
+            </div>
 
-              {/* Floating Inset Detail Plate */}
+            {/* Right 4 Cols: Editorial Dossier & CTAs */}
+            <div className="lg:col-span-4 flex flex-col justify-between gap-6 py-1">
+              <p
+                data-hero-reveal
+                className="text-base text-[var(--ink-light-muted)] leading-relaxed"
+              >
+                {t(
+                  "Private residential development and shared plot ownership guided personally from Banani Block-G — pairing architectural proportion with transparent documentation.",
+                  "বনানীর ব্লক-জি থেকে পরিচালিত ব্যক্তিগত আবাসিক ভবন ও যৌথ ভূমি মালিকানা সমাধান — স্থাপত্যিক পরিমিতিবোধ ও স্বচ্ছ নথিপত্রের সমন্বয়।"
+                )}
+              </p>
+
               <div
                 data-hero-reveal
-                className="hidden md:block absolute -left-8 bottom-0 w-44 aspect-[4/3] bg-[var(--bg-obsidian)] p-1.5 border border-[var(--accent)]/60 shadow-2xl"
+                className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3"
               >
-                <img
-                  src={STUDIES.diptychWide}
-                  alt={t("Representative interior detail", "প্রতিনিধিত্বমূলক অভ্যন্তরীণ নকশা")}
-                  className="w-full h-full object-cover"
-                />
+                <TransitionLink
+                  to="/portfolio"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[var(--accent)] text-[var(--bg-obsidian)] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[var(--ink-light)] transition-colors"
+                >
+                  <span>{t("Explore Dossier", "ডসিয়ার দেখুন")}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </TransitionLink>
+
+                <TransitionLink
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 border border-[var(--border-dark)] text-[var(--ink-light)] text-xs uppercase tracking-[0.18em] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                >
+                  <span>{t("Banani Desk", "বনানী ডেস্ক")}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </TransitionLink>
+              </div>
+
+              <div
+                data-hero-reveal
+                className="pt-5 border-t border-[var(--border-dark)] grid grid-cols-3 gap-3"
+              >
+                <div>
+                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                    01
+                  </p>
+                  <p className="text-xs text-[var(--ink-light)] mt-1">
+                    {t("Residences", "আবাসিক ভবন")}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                    02
+                  </p>
+                  <p className="text-xs text-[var(--ink-light)] mt-1">
+                    {t("Shared Land", "যৌথ ভূমি")}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                    03
+                  </p>
+                  <p className="text-xs text-[var(--ink-light)] mt-1">
+                    {t("Advisory", "পরামর্শ")}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Kinetic Architectural Ribbon */}
+      {/* 2. Scroll-Scrubbed Architectural Disciplines Ticker */}
       <section
+        data-scroll-marquee
         aria-label="Architectural disciplines ticker"
         className="border-b border-[var(--border-dark)] bg-[var(--bg-charcoal)] py-5 overflow-hidden select-none"
       >
-        <div className="animate-ehl-marquee items-center gap-10">
+        <div
+          data-scroll-marquee-track
+          className="flex w-max items-center gap-10 will-change-transform"
+        >
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-10 pr-10">
               <span className="font-serif italic text-2xl md:text-3xl text-[var(--ink-light)]">
