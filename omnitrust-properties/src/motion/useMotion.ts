@@ -246,29 +246,58 @@ export function useMotion(scope: RefObject<HTMLElement | null>, deps: unknown[] 
         });
       });
 
-      /* 6. Scrubbed aperture-to-full-bleed */
+      /* 6. SIGNATURE: Pinned Split-Word Aperture-to-Full-Bleed */
       $("[data-grow]").forEach((section) => {
         const frame = section.querySelector<HTMLElement>(".frame");
         if (!frame) return;
         const inner = frame.querySelector("img");
+        const leftWord = section.querySelector<HTMLElement>("[data-grow-left]");
+        const rightWord = section.querySelector<HTMLElement>("[data-grow-right]");
+
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: section,
-            start: "top 85%",
-            end: "center 35%",
-            scrub: 0.45,
-            refreshPriority: 1,
-          },
+          scrollTrigger: desktop
+            ? {
+                trigger: section,
+                start: "top top",
+                end: "+=85%",
+                pin: true,
+                scrub: 0.5,
+                anticipatePin: 1,
+                refreshPriority: 1,
+              }
+            : {
+                trigger: section,
+                start: "top 85%",
+                end: "center 35%",
+                scrub: 0.45,
+                refreshPriority: 1,
+              },
         });
         tl.fromTo(
           frame,
-          { clipPath: desktop ? "inset(14% 18% 14% 18%)" : "inset(8% 6% 8% 6%)" },
+          { clipPath: desktop ? "inset(18% 28% 18% 28%)" : "inset(8% 6% 8% 6%)" },
           { clipPath: "inset(0% 0% 0% 0%)", duration: 1 },
           0
         );
         if (inner) {
-          tl.fromTo(inner, { scale: 1.22 }, { scale: 1, duration: 1 }, 0);
+          tl.fromTo(inner, { scale: 1.28 }, { scale: 1, duration: 1 }, 0);
+        }
+        if (desktop && leftWord) {
+          tl.fromTo(
+            leftWord,
+            { xPercent: 0, opacity: 1 },
+            { xPercent: -65, opacity: 0.08, duration: 0.9 },
+            0
+          );
+        }
+        if (desktop && rightWord) {
+          tl.fromTo(
+            rightWord,
+            { xPercent: 0, opacity: 1 },
+            { xPercent: 65, opacity: 0.08, duration: 0.9 },
+            0
+          );
         }
       });
 

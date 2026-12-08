@@ -165,57 +165,100 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Professional Services (5 Pillars with 3D Flip-In & Subtle Architectural Backdrop) */}
-      <section className="relative py-section border-b border-[var(--line)] overflow-hidden">
-        <div data-parallax className="absolute inset-0 w-full h-full pointer-events-none">
-          <SafeImage
-            src="https://www.omnitrust.com.bd/hero03.png"
-            alt=""
-            loading="lazy"
-            className="w-full h-full object-cover opacity-[0.06]"
-          />
-        </div>
-        <div className="relative z-10 mx-auto max-w-[1500px] px-6 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[var(--line)]">
-            <div>
-              <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
-                {t("Our Expertise", "আমাদের দক্ষতা")}
-              </p>
-              <h2 data-split className="mt-2 font-display text-title font-normal tracking-[-0.03em]">
-                {t(
-                  "Real Estate & Development Services",
-                  "রিয়েল এস্টেট ও উন্নয়ন সেবাসমূহ"
-                )}
-              </h2>
-            </div>
+      {/* 3. Sticky Split-Screen Services (Award Playbook §1.2) */}
+      <section className="relative py-section border-b border-[var(--line)]">
+        <div className="mx-auto max-w-[1500px] px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-accent font-medium">
+              {t("Our Expertise", "আমাদের দক্ষতা")}
+            </p>
+            <h2 data-split className="font-display text-title font-normal tracking-[-0.03em]">
+              {t(
+                "Real Estate & Development Services",
+                "রিয়েল এস্টেট ও উন্নয়ন সেবাসমূহ"
+              )}
+            </h2>
+            <p data-reveal className="text-[16px] text-mute leading-relaxed max-w-md">
+              {t(
+                "Five integrated disciplines—from residential and commercial development to long-term asset management and investment advisory.",
+                "আবাসিক ও বাণিজ্যিক উন্নয়ন থেকে শুরু করে দীর্ঘমেয়াদী প্রপার্টি ম্যানেজমেন্ট ও বিনিয়োগ পরামর্শ—এক ছাতার নিচে পাঁচটি সমন্বিত সেবা।"
+              )}
+            </p>
             <TransitionLink
               to="/service"
-              className="btn h-11 px-5 border border-[var(--line)] inline-flex items-center gap-2 text-[14px] font-medium hover:border-ink self-start"
+              className="btn h-11 px-5 border border-[var(--line)] inline-flex items-center gap-2 text-[14px] font-medium hover:border-ink"
             >
               <span>{t("All Services", "সকল সেবা")}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </TransitionLink>
           </div>
 
-          <div data-flip-group className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div data-flip-group className="lg:col-span-7 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
             {company.services.map((srv) => (
               <div
                 key={srv.index}
                 data-flip-item
-                className="bg-surface border border-[var(--line)] p-7 space-y-3"
+                className="py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline bg-ground/40 px-4 hover:bg-surface transition-colors duration-300"
               >
-                <span className="text-[12px] uppercase tracking-[0.12em] text-accent font-medium tabular-nums">
+                <span className="sm:col-span-2 text-[13px] uppercase tracking-[0.12em] text-accent font-medium tabular-nums">
                   {srv.index}
                 </span>
-                <h3 className="font-display text-2xl font-normal text-ink">
-                  {t(srv.title, srv.titleBn)}
-                </h3>
-                <p className="text-[15px] text-mute leading-relaxed">
-                  {t(srv.detail, srv.detailBn)}
-                </p>
+                <div className="sm:col-span-10 space-y-2">
+                  <h3 className="font-display text-3xl font-normal text-ink">
+                    {t(srv.title, srv.titleBn)}
+                  </h3>
+                  <p className="text-[16px] text-mute leading-relaxed">
+                    {t(srv.detail, srv.detailBn)}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 3b. Signature Pinned Split-Word Aperture: Shipu Omnitrust */}
+      <section
+        data-grow
+        className="relative min-h-[100svh] flex flex-col justify-center py-12 border-b border-[var(--line)] overflow-hidden bg-surface"
+      >
+        <div className="mx-auto max-w-[1500px] w-full px-6 lg:px-12 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 relative z-10">
+          <span className="text-[12px] uppercase tracking-[0.14em] text-emerald font-medium">
+            {t("Flagship Ongoing · Mirpur Sagufta", "ফ্ল্যাগশিপ চলমান · মিরপুর সাগুফতা")}
+          </span>
+          <TransitionLink
+            to="/projects/shipu-omnitrust"
+            className="text-[13px] uppercase tracking-[0.12em] text-ink hover:text-accent inline-flex items-center gap-1"
+          >
+            <span>{t("View Decision Sheet", "বিস্তারিত দেখুন")}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </TransitionLink>
+        </div>
+
+        <div className="relative w-full h-[68svh] lg:h-[78svh] flex items-center justify-center">
+          <span
+            data-grow-left
+            aria-hidden="true"
+            className="hidden md:block pointer-events-none select-none absolute left-6 lg:left-12 z-20 font-display text-[clamp(2.25rem,4vw,4.25rem)] font-normal tracking-[-0.02em] text-ink"
+          >
+            OMNI
+          </span>
+          <div className="frame h-full w-full bg-ground">
+            <SafeImage
+              src="https://www.omnitrust.com.bd/ShipuOmnitrust.png"
+              alt="Shipu Omnitrust in Sagufta NM Housing, Mirpur"
+              fallbackLabel="Shipu Omnitrust"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <span
+            data-grow-right
+            aria-hidden="true"
+            className="hidden md:block pointer-events-none select-none absolute right-6 lg:right-12 z-20 font-display text-[clamp(2.25rem,4vw,4.25rem)] font-normal tracking-[-0.02em] text-accent"
+          >
+            TRUST
+          </span>
         </div>
       </section>
 
@@ -258,10 +301,11 @@ export default function HomePage() {
               </span>
             </div>
 
+            {/* Uniform Landscape Prospectus Grid (no cropping of prospectus sheets) */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
               {handover.map((project, idx) => (
-                <div key={project.slug} data-col-parallax={idx % 3 === 1 ? "32" : "0"}>
-                  <ProjectCard project={project} />
+                <div key={project.slug} data-col-parallax={idx % 3 === 1 ? "24" : "0"}>
+                  <ProjectCard project={project} aspect="prospectus" />
                 </div>
               ))}
             </div>

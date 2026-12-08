@@ -6,27 +6,35 @@ import { useLang } from "../i18n/LanguageContext";
 
 interface ProjectCardProps {
   project: Project;
-  aspect?: "portrait" | "landscape";
+  aspect?: "portrait" | "landscape" | "prospectus";
 }
 
 export default function ProjectCard({ project, aspect = "portrait" }: ProjectCardProps) {
   const { t } = useLang();
+
+  const frameClass =
+    aspect === "portrait"
+      ? "aspect-[4/5]"
+      : "aspect-[16/10]";
+
+  const imgClass =
+    aspect === "prospectus"
+      ? "w-full h-full object-cover bg-surface"
+      : "w-full h-full object-cover";
 
   return (
     <article className="group border-b border-[var(--line)] pb-7">
       <TransitionLink to={`/projects/${project.slug}`} className="block">
         <div
           data-img-reveal
-          className={`media-frame w-full bg-ground border border-[var(--line)] ${
-            aspect === "portrait" ? "aspect-[4/5]" : "aspect-[16/10]"
-          }`}
+          className={`media-frame w-full bg-ground border border-[var(--line)] ${frameClass}`}
         >
           <SafeImage
             src={project.heroImage}
             alt={`${project.name} — ${project.area}`}
             fallbackLabel={project.name}
             loading="lazy"
-            className="w-full h-full object-cover"
+            className={imgClass}
           />
         </div>
 

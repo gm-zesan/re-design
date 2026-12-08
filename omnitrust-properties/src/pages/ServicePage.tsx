@@ -68,7 +68,7 @@ export default function ServicePage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
             {handover.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+              <ProjectCard key={p.slug} project={p} aspect="prospectus" />
             ))}
           </div>
         </div>
