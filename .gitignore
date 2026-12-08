@@ -1,4 +1,6 @@
 agent
+.agents/
+GEMINI.md
 node_modules/
 **/node_modules/
 dist/
