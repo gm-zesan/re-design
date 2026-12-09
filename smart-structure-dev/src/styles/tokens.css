@@ -1,0 +1,41 @@
+:root {
+  /* EquitiFy + PL Group Synthesis Palette */
+  --bg-ground: #fbfbfb;
+  --bg-white: #ffffff;
+  --bg-black: #000000;
+  --bg-black-soft: #090909;
+
+  --ink-black: #000000;
+  --ink-muted: #534f4d;
+  --ink-light: #fbfbfb;
+  --ink-light-muted: #8a8a8a;
+
+  --accent-terracotta: #c83e07;
+  --accent-terracotta-hover: #d14217;
+  --accent-gold: #dcb060;
+
+  --grid-line: #e2e2e2;
+  --grid-line-dark: rgb(255 255 255 / 0.12);
+}
+
+html {
+  background: var(--bg-ground);
+  color: var(--ink-black);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  overflow-x: hidden;
+  background: var(--bg-ground);
+  color: var(--ink-black);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Structure & Development Ltd — Banani, Dhaka</title>
+    <meta
+      name="description"
+      content="Smart Structure & Development Ltd — Structural engineering, residential developments, and commercial architecture from House No - 12, Road No - 01, Block - F, Banani, Dhaka-1213."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23000000'/%3E%3Cpath d='M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z' fill='none' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3Cpath d='M26 13.5H15.5L13 16V20H24.5L27 22.5V26.5H14' fill='none' stroke='%23C83E07' stroke-width='2.2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add(
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "motion-reduce"
+            : "motion-ok",
+          "js-pending"
+        );
+        window.__failsafe = setTimeout(function () {
+          d.classList.remove("js-pending");
+          d.classList.add("no-gsap");
+        }, 2500);
+      })();
+    </script>
+    <style>
+      .motion-ok.js-pending [data-reveal],
+      .motion-ok.js-pending [data-img-reveal],
+      .motion-ok.js-pending [data-split] {
+        opacity: 0;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @supports (animation-timeline: view()) {
+        .motion-ok.no-gsap [data-reveal] {
+          animation: fadeUp linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 25%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
