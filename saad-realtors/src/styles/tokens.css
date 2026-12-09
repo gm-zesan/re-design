@@ -1,0 +1,60 @@
+:root {
+  /* Logo-derived palette: Pure White (#FFFFFF) + Cool Mist (#F3F5F8) + Admiral Navy (#06112A) + Brand Gold (#BB9D5F) */
+  --bg-paper: #ffffff;
+  --bg-surface: #f3f5f8;
+  --bg-navy: #06112a;
+  --bg-navy-elevated: #0c1b3d;
+
+  --ink-navy: #06112a;
+  --ink-muted: #4b5568;
+  --ink-light: #ffffff;
+  --ink-light-muted: #cbd5e1;
+
+  --accent-gold: #bb9d5f;
+  --accent-gold-deep: #7a602a;
+
+  --border-light: rgb(6 17 42 / 0.12);
+  --border-dark: rgb(255 255 255 / 0.16);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--bg-paper);
+  color: var(--ink-navy);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  font-family: "Instrument Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+  background: var(--bg-paper);
+  color: var(--ink-navy);
+}
+
+.font-serif {
+  font-family: "Newsreader", "Noto Serif Bengali", Georgia, serif;
+  font-weight: 300;
+}
+
+.font-mono-tech {
+  font-family: "Instrument Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-weight: 500;
+}
+
+:lang(bn) h1,
+:lang(bn) h2,
+:lang(bn) .font-serif {
+  letter-spacing: 0;
+  line-height: 1.24;
+}
+
+:lang(bn) body,
+:lang(bn) p {
+  line-height: 1.8;
+}
