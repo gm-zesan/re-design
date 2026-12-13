@@ -1,0 +1,41 @@
+:root {
+  /* Logo-derived palette: Pure White (#FFFFFF) + Cool Mineral (#F4F6F5) + Botanical Charcoal (#0E1612) + Brand Green (#33A148) + Amber (#FAAA39) */
+  --bg-ground: #ffffff;
+  --bg-surface: #f4f6f5;
+  --bg-dark: #0e1612;
+  --bg-dark-elevated: #15211b;
+
+  --ink-dark: #111814;
+  --ink-muted: #556159;
+  --ink-light: #ffffff;
+  --ink-light-muted: #b6c2ba;
+
+  --brand-green: #33a148;
+  --brand-green-dark: #257e36;
+  --brand-amber: #faaa39;
+
+  --grid-line: #e2e6e3;
+  --grid-line-dark: rgb(255 255 255 / 0.14);
+}
+
+html {
+  background: var(--bg-ground);
+  color: var(--ink-dark);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  overflow-x: hidden;
+  background: var(--bg-ground);
+  color: var(--ink-dark);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

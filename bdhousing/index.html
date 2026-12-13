@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bdHousing — The Largest Real Estate Marketing Portal in Bangladesh</title>
+    <meta
+      name="description"
+      content="Search from 27,631+ apartment flats, 5,007+ commercial spaces, and 3,597+ land plots across Dhaka, Chittagong, Sylhet & Bangladesh on bdHousing.com."
+    />
+    <link rel="icon" href="https://www.bdhousing.com/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add(
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "motion-reduce"
+            : "motion-ok",
+          "js-pending"
+        );
+        window.__failsafe = setTimeout(function () {
+          d.classList.remove("js-pending");
+          d.classList.add("no-gsap");
+        }, 2500);
+      })();
+    </script>
+    <style>
+      .motion-ok.js-pending [data-reveal],
+      .motion-ok.js-pending [data-img-reveal],
+      .motion-ok.js-pending [data-split] {
+        opacity: 0;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @supports (animation-timeline: view()) {
+        .motion-ok.no-gsap [data-reveal] {
+          animation: fadeUp linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 25%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
