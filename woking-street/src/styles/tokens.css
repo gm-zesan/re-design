@@ -1,0 +1,15 @@
+:root {
+  --ground: #ffffff;
+  --surface: #f4f5f6;
+  --basil: #163024;
+  --basil-deep: #0f2118;
+  --ink: #1a1816;
+  --muted: #5a554f;
+  --terracotta: #b8441e;
+  --terracotta-hover: #963414;
+  --saffron: #e7b848;
+  --hairline: #e2e4e7;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

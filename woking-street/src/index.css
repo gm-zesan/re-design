@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-spec {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+[data-img-reveal],
+[data-parallax],
+[data-grow] .frame {
+  overflow: hidden;
+}
+
+[data-parallax] img {
+  height: 120%;
+  margin-top: -10%;
+  object-fit: cover;
+}
+
+.page-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--basil-deep);
+  display: none;
+}
+
+@keyframes wsMarquee {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ws-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: wsMarquee 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-marquee-track {
+    animation: none;
+  }
+}
