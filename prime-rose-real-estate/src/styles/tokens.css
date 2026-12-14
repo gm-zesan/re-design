@@ -1,0 +1,14 @@
+:root {
+  --ground: #ffffff;
+  --surface: #f6f7f9;
+  --navy: #142a4f;
+  --midnight: #0b172b;
+  --ink: #142a4f;
+  --muted: #4e5d73;
+  --rose: #9e1b32;
+  --rose-hover: #7d1427;
+  --hairline: #dde2ea;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
